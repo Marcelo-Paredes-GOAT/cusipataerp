@@ -1,0 +1,134 @@
+/* Variables de color de Cusipata */
+:root {
+    --color-red-main: #D62B1F;     /* Fondo principal Rojo */
+    --color-yellow-gold: #FFD700;  /* Amarillo/Dorado (para texto de logo y botones) */
+    --color-blue-dark: #004785;    /* Azul Oscuro (para títulos y encabezados de tabla) */
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;    /* Texto principal oscuro para el cuadrante blanco */
+    --color-text-label: #555555;   /* Texto de labels un poco más claro */
+    --color-input-bg: #EBEBEB;     /* Fondo de campos de texto */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); /* Fondo rojo sólido */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--color-white); 
+    position: relative; 
+    z-index: 0;
+    overflow: auto; 
+}
+
+/* --- CONTENIDO PRINCIPAL (Tarjeta de Lista) --- */
+
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.list-card {
+    /* Fondo blanco sólido */
+    background-color: var(--color-white); 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 700px; /* Ancho cómodo para la lista */
+    text-align: center;
+    color: var(--color-text-dark); 
+}
+
+.list-title {
+    font-size: 1.8em;
+    /* Título en azul oscuro */
+    color: var(--color-blue-dark); 
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Tabla de Resultados --- */
+.table-section-list {
+    width: 90%; 
+    margin: 0 auto; 
+    background-color: var(--color-white); 
+    border-radius: 4px;
+    border: 1px solid var(--color-blue-dark); /* Borde sutil del color de la marca */
+    overflow: hidden; 
+}
+
+.table-header-grid-list {
+    display: grid;
+    /* Tres columnas iguales para Código, Producto, Presentación */
+    grid-template-columns: 150px 1fr 150px; 
+    background-color: var(--color-blue-dark); 
+    color: var(--color-white);
+    padding: 10px 15px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.table-results-area-list {
+    min-height: 250px; /* Altura cómoda para la lista */
+    padding: 15px;
+    text-align: left;
+    color: var(--color-text-dark); 
+    background-color: var(--color-white);
+}
+
+/* --- Botones --- */
+.btn {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.action-buttons-bottom-list {
+    margin-top: 30px; 
+    text-align: center;
+}
+
+/* Botón Salir en Amarillo/Dorado */
+.btn-exit-list {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-exit-list:hover {
+    background-color: #E6C200;
+}
+
+
+/* --- FOOTER CON LOGO CUSIPATA (SIN TRIÁNGULO) --- */
+.cusipata-footer {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 10px 20px;
+    text-align: right;
+    z-index: 1; 
+}
+
+.cusipata-brand {
+    font-family: 'Georgia', serif; 
+    font-size: 1.5em; 
+    font-weight: bold;
+    color: var(--color-yellow-gold); 
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}

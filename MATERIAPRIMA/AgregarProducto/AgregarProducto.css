@@ -1,0 +1,151 @@
+/* styles.css */
+:root {
+  --rojo: #D62B1F;
+  --amarillo: #F6C445;
+  --azul: #1E3A8A;
+  --blanco: #FFFFFF;
+  --gris: #F0F0F0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--blanco);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 1000px;
+  background-color: var(--blanco);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Panel rojo izquierdo */
+.left-panel {
+  flex: 1;
+  background-color: var(--rojo);
+  color: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.left-panel h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.left-panel p {
+  font-size: 1rem;
+}
+
+/* Formulario */
+.form-container {
+  flex: 1.2;
+  background-color: var(--blanco);
+  padding: 2rem 3rem;
+  position: relative;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--azul);
+}
+
+input {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--azul);
+}
+
+/* Botones */
+.buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button {
+  flex: 1;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-registrar {
+  background-color: var(--azul);
+  color: var(--blanco);
+}
+
+.btn-registrar:hover {
+  background-color: #152b6f;
+}
+
+.btn-cancelar {
+  background-color: #ddd;
+  color: #333;
+}
+
+.btn-cancelar:hover {
+  background-color: #ccc;
+}
+
+/* Logo en esquina inferior derecha */
+.logo {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  width: 100px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .left-panel {
+    padding: 1.5rem;
+  }
+
+  .form-container {
+    padding: 1.5rem;
+  }
+
+  .logo {
+    width: 80px;
+    bottom: 8px;
+    right: 10px;
+  }
+}

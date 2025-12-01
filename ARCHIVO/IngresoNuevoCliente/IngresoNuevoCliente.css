@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 1100px;
+  height: 650px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+}
+
+.left-panel {
+  flex: 1;
+  background-color: #D62B1F;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: white;
+  position: relative;
+  padding: 30px;
+}
+
+.logo {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.right-panel {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-form {
+  width: 80%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-form h2 {
+  margin-bottom: 20px;
+  color: #1E3A8A;
+  text-align: center;
+}
+
+.register-form label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.register-form input {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.register-form input:focus {
+  border-color: #1E3A8A;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+button {
+  width: 48%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.registrar {
+  background-color: #1E3A8A;
+  color: white;
+}
+
+.registrar:hover {
+  background-color: #142b6d;
+}
+
+.cancelar {
+  background-color: #ddd;
+  color: #333;
+}
+
+.cancelar:hover {
+  background-color: #bbb;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+  .left-panel {
+    height: 150px;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo {
+    position: static;
+  }
+  .right-panel {
+    padding: 30px 0;
+  }
+}

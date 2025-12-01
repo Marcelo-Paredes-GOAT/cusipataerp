@@ -1,0 +1,150 @@
+/* Variables de color de Cusipata (Se mantienen) */
+:root {
+    --color-red-main: #D62B1F;     
+    --color-yellow-gold: #FFD700;  
+    --color-blue-dark: #004785;    
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;    
+    --color-text-label: #555555;   
+    --color-input-bg: #EBEBEB;     
+}
+
+body {
+    /* ... estilos de body ... */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--color-white); 
+    position: relative; 
+    z-index: 0;
+    overflow: auto; 
+}
+
+.main-content {
+    /* ... estilos de .main-content y .list-card ... */
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.list-card {
+    background-color: var(--color-white); 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    color: var(--color-text-dark); 
+}
+
+.list-title {
+    font-size: 1.8em;
+    color: var(--color-blue-dark); 
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Tabla de Resultados --- */
+.table-section-list {
+    width: 90%; 
+    margin: 0 auto; 
+    background-color: var(--color-white); 
+    border-radius: 4px;
+    border: 1px solid var(--color-blue-dark); 
+    overflow: hidden; 
+}
+
+/* AJUSTE CLAVE: Encabezado de la tabla de Almacén Embalado */
+.table-header-grid-embalado {
+    display: grid;
+    /* Usamos 3 columnas, siendo Producto el flexible (1fr) */
+    grid-template-columns: 150px 1fr 150px; 
+    
+    /* CLAVE: Revertir el 'gap' y usar 'padding' para separar el texto */
+    gap: 0; /* Aseguramos que no haya gap extra */
+
+    background-color: var(--color-blue-dark); 
+    color: var(--color-white);
+    padding: 10px 15px; /* Padding interno */
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Aseguramos que las celdas de encabezado tengan un poco más de aire */
+.table-header-grid-embalado span {
+    padding-right: 20px; /* Añade espacio extra a la derecha de cada palabra */
+}
+
+.table-results-area-list {
+    min-height: 250px; 
+    /* CLAVE: Aseguramos que el área de resultados replique la grilla */
+    display: grid;
+    grid-template-columns: 150px 1fr 150px; 
+    gap: 0; 
+
+    padding: 15px; /* Mantenemos padding externo del contenedor */
+    text-align: left;
+    color: var(--color-text-dark); 
+    background-color: var(--color-white);
+}
+
+/* Las celdas de resultado deben tener el mismo espaciado interno */
+.table-results-area-list > div {
+    padding-right: 20px; 
+}
+
+/* --- Botones --- */
+.btn {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.action-buttons-bottom-list {
+    margin-top: 30px; 
+    text-align: center;
+}
+
+.btn-exit-list {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-exit-list:hover {
+    background-color: #E6C200;
+}
+
+/* --- FOOTER CUSIPATA (Sin Triángulo) --- */
+.cusipata-footer {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 10px 20px;
+    text-align: right;
+    z-index: 1; 
+}
+
+.cusipata-brand {
+    font-family: 'Georgia', serif; 
+    font-size: 1.5em; 
+    font-weight: bold;
+    color: var(--color-yellow-gold); 
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}

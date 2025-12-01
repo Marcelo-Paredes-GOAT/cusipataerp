@@ -1,0 +1,232 @@
+/* Variables de color */
+:root {
+    --color-red-main: #D62B1F;     /* Fondo principal Rojo */
+    --color-menu-blue: #1E3A8A;    /* Base del menú (Azul Oscuro) */
+    --color-yellow-gold: #FFD700;  /* Amarillo/Dorado (del logo) */
+    --color-blue-dark: #004785;    /* Azul Oscuro para botones (del logo) */
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;
+    --color-input-bg: #EBEBEB; /* Fondo de campos de texto */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ... (El resto de los estilos del body, main-content y form-card se mantiene) ... */
+
+/* --- AJUSTE CLAVE: SECCIÓN BUSCADOR DE PRODUCTOS ORDENADA --- */
+.search-section {
+    display: grid;
+    /* CLAVE: Revertir las columnas a un tamaño que permita el orden original 
+       1: Label (150px)
+       2: Input Código (200px)
+       3: Botón Lista Productos (150px) <-- Se ajusta por el botón
+       4: Botón Buscar (100px) <-- Se ajusta por el botón
+       5: Espacio restante (1fr) 
+    */
+    grid-template-columns: 150px 200px 150px 100px 1fr; 
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+.search-section label {
+    grid-column: 1 / span 1;
+}
+.search-section input {
+    grid-column: 2 / span 1;
+}
+
+
+/* --- AJUSTE CLAVE: BOTONES SECUNDARIOS (Amarillos y tamaño ajustado) --- */
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1em;
+    /* Centrar el texto en los botones */
+    text-align: center; 
+}
+
+/* Botones genéricos secundarios - Ahora son amarillos */
+.btn-secondary {
+    /* Fondo Amarillo/Dorado */
+    background-color: var(--color-yellow-gold); 
+    color: var(--color-text-dark);
+    height: 35px;
+    /* Padding horizontal ajustado para que el texto respire */
+    padding: 0 5px; 
+}
+
+.btn-secondary:hover {
+    background-color: #E6C200; /* Tono de amarillo ligeramente más oscuro */
+}
+
+/* Los botones "Lista Productos" y "Buscar" usarán el ancho de columna definido en .search-section (150px y 100px respectivamente), lo cual resuelve el problema de tamaño. */
+
+/* Aplicar el estilo amarillo a los botones específicos */
+.btn-add, .btn-remove {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark);
+    height: auto;
+}
+
+.btn-add:hover, .btn-remove:hover {
+    background-color: #E6C200;
+}
+
+/* ... (El resto del CSS se mantiene igual) ... */
+
+
+/* Estilos para el formulario (mantener para completar el archivo) */
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-card {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 800px; 
+}
+
+.form-title {
+    font-size: 1.8em;
+    color: var(--color-blue-dark); 
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    font-size: 0.95em;
+}
+
+input[type="text"], input[type="number"], input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    box-sizing: border-box; 
+    font-size: 1em;
+}
+
+.form-header-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.input-inline {
+    width: 45%;
+}
+
+.input-inline input {
+    width: 100%;
+}
+
+.product-info-grid, .product-list-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--color-blue-dark);
+    color: var(--color-white);
+    padding: 8px 10px;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+    margin-top: 15px;
+}
+
+.table-placeholder {
+    border: 1px solid #ddd;
+    background-color: var(--color-input-bg);
+    min-height: 40px;
+    margin-bottom: 10px;
+    border-radius: 0 0 4px 4px;
+}
+.product-list-area {
+    min-height: 150px;
+}
+
+.add-quantity-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-inline-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-inline-right input {
+    width: 100px;
+}
+
+.btn-registrar {
+    background-color: var(--color-blue-dark);
+    color: var(--color-white);
+    padding: 10px 40px;
+}
+
+.btn-registrar:hover {
+    background-color: #003666;
+}
+
+.btn-cancelar-link {
+    text-decoration: none;
+    background-color: var(--color-input-bg); 
+    color: var(--color-text-dark);
+    padding: 10px 40px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-cancelar-link:hover {
+    background-color: #dcdcdc;
+}
+
+.list-section {
+    position: relative;
+}
+
+.btn-remove {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translateY(100%);
+    margin-top: 10px;
+    padding: 10px 15px;
+}
+
+.form-actions-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 60px;
+}

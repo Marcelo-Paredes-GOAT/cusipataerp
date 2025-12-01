@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cusipata - Salida Inventario</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="main-content">
+      <div class="form-card">
+        <h1 class="form-title">Salida Inventario Producto Terminado</h1>
+
+        <div class="form-header-group">
+          <div class="input-inline">
+            <label for="guia">Guía de Remisión</label>
+            <input type="text" id="guia" />
+          </div>
+          <div class="input-inline">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" />
+          </div>
+        </div>
+
+        <div class="search-section">
+          <label for="codigo_producto">Código de producto</label>
+          <input type="text" id="codigo_producto" />
+          <button class="btn btn-secondary">Lista Productos</button>
+          <button class="btn btn-secondary">Buscar</button>
+        </div>
+
+        <div class="product-info-grid">
+          <span>Código</span>
+          <span>Producto</span>
+          <span>Presentación</span>
+          <span>Cantidad</span>
+        </div>
+        <div class="table-placeholder large-input"></div>
+
+        <div class="add-quantity-section">
+          <div class="input-inline-right">
+            <label for="cantidad_agregar">Cantidad a Agregar:</label>
+            <input type="number" id="cantidad_agregar" />
+          </div>
+          <button class="btn btn-secondary btn-add">Agregar</button>
+        </div>
+
+        <div class="list-section">
+          <div class="product-list-grid">
+            <span>Código</span>
+            <span>Producto</span>
+            <span>Presentación</span>
+            <span>Cantidad</span>
+          </div>
+          <div class="table-placeholder product-list-area"></div>
+          <button class="btn btn-secondary btn-remove">Quitar Producto</button>
+        </div>
+
+        <div class="form-actions-bottom">
+          <button type="submit" class="btn btn-registrar">Registrar</button>
+          <a href="inicio.html" class="btn btn-cancelar-link">Cancelar</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

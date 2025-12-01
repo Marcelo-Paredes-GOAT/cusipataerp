@@ -1,0 +1,46 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso nuevo producto - Cusipata</title>
+  <link rel="stylesheet" href="AgregarProducto.css">
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h1>Ingreso nuevo producto</h1>
+      <p>Gestión de inventario Cusipata</p>
+    </div>
+
+    <div class="form-container">
+      <form class="product-form">
+        <label for="codigo">Código</label>
+        <input type="text" id="codigo" placeholder="Ingrese el código" required>
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Ingrese el nombre del producto" required>
+
+        <label for="cantidad">Cantidad</label>
+        <input type="number" id="cantidad" placeholder="Ingrese la cantidad" required>
+
+        <label for="presentacion">Presentación</label>
+        <input type="text" id="presentacion" placeholder="Ejemplo: 500g, 1kg" required>
+
+        <label for="proveedor">Proveedor</label>
+        <input type="text" id="proveedor" placeholder="Nombre del proveedor" required>
+
+        <div class="buttons">
+          <button type="submit" class="btn-registrar">Registrar</button>
+          <button type="button" class="btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+
+      <img src="logo_cusipata.png" alt="Logo Cusipata" class="logo">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

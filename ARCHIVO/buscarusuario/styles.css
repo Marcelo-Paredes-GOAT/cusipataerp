@@ -1,0 +1,160 @@
+/* Variables de color de Cusipata */
+:root {
+    --color-red-main: #D62B1F;     /* Fondo principal Rojo */
+    --color-card-blue: #1E3A8A;    /* Base de color azul para el sistema */
+    --color-yellow-gold: #FFD700;  /* Amarillo/Dorado (para texto de logo y botones) */
+    --color-blue-dark: #004785;    /* Azul Oscuro (para títulos y encabezados de tabla) */
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;    /* Texto principal oscuro para el cuadrante blanco */
+    --color-text-label: #555555;   /* Texto de labels un poco más claro */
+    --color-input-bg: #EBEBEB;     /* Fondo de campos de texto */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); /* Fondo rojo sólido */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--color-white); 
+    position: relative; 
+    z-index: 0;
+    overflow: auto; /* Se ajusta a auto para permitir scroll si es necesario */
+}
+
+/* --- CONTENIDO PRINCIPAL (Tarjeta de Búsqueda) --- */
+
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.user-search-card {
+    background-color: var(--color-white); 
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    color: var(--color-text-dark); 
+}
+
+.card-title {
+    font-size: 2em;
+    color: var(--color-blue-dark); 
+    margin-bottom: 30px;
+}
+
+/* Campos de Entrada */
+.input-group {
+    margin-bottom: 25px;
+    text-align: left; 
+    padding-left: 20%; 
+    padding-right: 20%;
+    box-sizing: border-box;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-text-label); 
+    font-size: 1.1em;
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    box-sizing: border-box; 
+    font-size: 1em;
+    color: var(--color-text-dark);
+}
+
+/* Botones */
+.btn {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.btn-search, .btn-exit {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-search:hover, .btn-exit:hover {
+    background-color: #E6C200;
+}
+
+.action-buttons-top {
+    margin-bottom: 40px; 
+}
+
+.action-buttons-bottom {
+    margin-top: 50px; 
+}
+
+/* --- Tabla de Resultados --- */
+.table-section {
+    width: 80%; 
+    margin: 0 auto; 
+    background-color: var(--color-white); 
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; 
+}
+
+.table-header-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    background-color: var(--color-blue-dark); 
+    color: var(--color-white);
+    padding: 10px 15px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.table-results-area {
+    min-height: 100px; 
+    padding: 15px;
+    text-align: left;
+    color: var(--color-text-dark); 
+}
+
+/* --- FOOTER CON LOGO CUSIPATA (SIN TRIÁNGULO) --- */
+.cusipata-footer {
+    /* Mantenemos el footer en la esquina inferior derecha */
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 10px 20px; /* Reducimos el padding */
+    text-align: right;
+    z-index: 1; 
+}
+
+.cusipata-brand {
+    font-family: 'Georgia', serif; 
+    font-size: 1.5em; /* Reducimos el tamaño para un footer más discreto */
+    font-weight: bold;
+    color: var(--color-yellow-gold); 
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}

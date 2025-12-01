@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cusipata - Inicio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <button class="hamburger" id="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item active"><a href="#">Inicio</a></li>
+          <li class="nav-item"><a href="#">Inventario</a></li>
+          <li class="nav-item"><a href="#">Reportes</a></li>
+          <li class="nav-item"><a href="#">Ventas</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="welcome-container">
+        <h1 class="welcome-greeting">Bienvenido(a)</h1>
+
+        <h2 class="system-name">Gestión de Inventario Cusipata</h2>
+        <p class="user-label">Usuario a Cargo:</p>
+        <div class="user-name-placeholder">
+          <span class="user-name-text">Juan Pérez (Admin)</span>
+        </div>
+        <p class="friendly-message">
+          Estamos listos para gestionar tu inventario y ventas hoy.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      document
+        .getElementById("hamburger-menu")
+        .addEventListener("click", function () {
+          const navMenu = document.getElementById("nav-menu");
+          navMenu.classList.toggle("active");
+          this.classList.toggle("open");
+        });
+    </script>
+  </body>
+</html>

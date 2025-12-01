@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bienvenido a Cusipata</title>
+    <link rel="stylesheet" href="Login.css" />
+  </head>
+  <body>
+    <main class="split-container">
+      <!-- Lado rojo -->
+      <section class="left-side">
+        <div class="left-content">
+          <h1>Bienvenido a Cusipata</h1>
+          <p>
+            Sistema de control de inventario<br />
+            y almacén.
+          </p>
+        </div>
+      </section>
+
+      <!-- Lado del formulario -->
+      <section class="right-side">
+        <form id="loginForm" class="login-card" novalidate>
+          <h2>Iniciar Sesión</h2>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="tu@cusipata.com"
+              required
+            />
+            <span class="error" id="emailError" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder=""
+              required
+              minlength="6"
+            />
+            <span class="error" id="passError" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn primary">Ingresar</button>
+
+          <div class="links">
+            <a href="#" id="forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="Login.js"></script>
+  </body>
+</html>

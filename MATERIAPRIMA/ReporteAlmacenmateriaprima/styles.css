@@ -1,0 +1,193 @@
+/* Variables de color de Cusipata */
+:root {
+    --color-red-main: #D62B1F;     /* Fondo principal Rojo */
+    --color-yellow-gold: #FFD700;  /* Amarillo/Dorado (para texto de logo y botones) */
+    --color-blue-dark: #004785;    /* Azul Oscuro (para títulos y encabezados de tabla) */
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;    /* Texto principal oscuro para el cuadrante blanco */
+    --color-text-label: #555555;   /* Texto de labels un poco más claro */
+    --color-input-bg: #EBEBEB;     /* Fondo de campos de texto */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--color-white); 
+    position: relative; 
+    z-index: 0;
+    overflow: auto; 
+}
+
+/* --- CONTENIDO PRINCIPAL (Tarjeta de Reporte) --- */
+
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.report-card {
+    /* Fondo blanco sólido */
+    background-color: var(--color-white); 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 850px; /* Ancho un poco mayor para el reporte */
+    text-align: center;
+    color: var(--color-text-dark); 
+}
+
+.report-title {
+    font-size: 1.8em;
+    /* Título en azul oscuro */
+    color: var(--color-blue-dark); 
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Controles de Fecha y Botones Superiores --- */
+
+.report-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Alinear los botones con los campos de fecha */
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.date-controls {
+    display: flex;
+    gap: 30px;
+}
+
+.input-inline label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-text-label);
+}
+
+.input-inline input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    box-sizing: border-box; 
+    font-size: 1em;
+    width: 150px;
+}
+
+.action-buttons-report {
+    display: flex;
+    gap: 15px;
+}
+
+/* --- Botones --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* Botones "Almacén Embalado" y "Reportar" en Amarillo/Dorado */
+.btn-secondary-report {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary-report:hover {
+    background-color: #E6C200;
+}
+
+/* --- Tabla de Resultados --- */
+.table-section-report {
+    width: 95%; 
+    margin: 0 auto; 
+    background-color: var(--color-white); 
+    border-radius: 4px;
+    border: 1px solid var(--color-blue-dark); 
+    overflow: hidden; 
+}
+
+.table-header-grid-report {
+    display: grid;
+    /* Tres columnas: Num. Comprobante (Ancho fijo), Producto (Flexible), Cantidad (Ancho fijo) */
+    grid-template-columns: 200px 1fr 150px; 
+    background-color: var(--color-blue-dark); 
+    color: var(--color-white);
+    padding: 10px 15px;
+    font-weight: bold;
+    text-align: left;
+}
+.table-header-grid-report span {
+    padding-right: 20px; /* Espaciado entre columnas */
+}
+
+
+.table-results-area-report {
+    min-height: 250px; 
+    padding: 15px;
+    /* Replicar la grilla para la alineación de resultados */
+    display: grid;
+    grid-template-columns: 200px 1fr 150px; 
+    gap: 0; 
+
+    text-align: left;
+    color: var(--color-text-dark); 
+    background-color: var(--color-white);
+}
+
+
+/* Botón Salir Inferior */
+.action-buttons-bottom-report {
+    margin-top: 30px; 
+    text-align: center;
+}
+
+.btn-exit-report {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px 40px;
+}
+
+.btn-exit-report:hover {
+    background-color: #E6C200;
+}
+
+
+/* --- FOOTER CUSIPATA (Sin Triángulo) --- */
+.cusipata-footer {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 10px 20px;
+    text-align: right;
+    z-index: 1; 
+}
+
+.cusipata-brand {
+    font-family: 'Georgia', serif; 
+    font-size: 1.5em; 
+    font-weight: bold;
+    color: var(--color-yellow-gold); 
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso Nuevo Cliente - Cusipata</title>
+  <link rel="stylesheet" href="IngresoNuevoCliente.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h1 class="logo">Cusipata</h1>
+    </div>
+
+    <div class="right-panel">
+      <form class="register-form">
+        <h2>Ingreso nuevo Usuario</h2>
+
+        <label for="codigo">Código</label>
+        <input type="text" id="codigo" placeholder="Ej: C001" required>
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Nombre del cliente" required>
+
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" placeholder="Dirección completa" required>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Número de teléfono" required>
+
+        <label for="proveedor">Proveedor</label>
+        <input type="text" id="proveedor" placeholder="Nombre del proveedor" required>
+
+        <div class="buttons">
+          <button type="submit" class="registrar">Registrar</button>
+          <button type="button" class="cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="IngresoNuevoCliente.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* Variables de color de Cusipata (Se mantienen) */
+:root {
+    --color-red-main: #D62B1F;     
+    --color-yellow-gold: #FFD700;  
+    --color-blue-dark: #004785;    
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333;    
+    --color-text-label: #555555;   
+    --color-input-bg: #EBEBEB;     
+}
+
+body {
+    /* ... estilos de body ... */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-red-main); 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--color-white); 
+    position: relative; 
+    z-index: 0;
+    overflow: auto; 
+}
+
+/* --- CONTENIDO PRINCIPAL (Tarjeta de Formulario) --- */
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+.form-card {
+    background-color: var(--color-white); 
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 650px; 
+    text-align: center;
+    color: var(--color-text-dark); 
+}
+
+.form-title {
+    font-size: 1.8em;
+    color: var(--color-blue-dark); 
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Formulario */
+.product-form {
+    /* CLAVE: Usaremos una sola columna de grilla, y Flexbox interno para la alineación */
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 15px; 
+    padding: 0 50px; 
+}
+
+/* Estilo para cada fila (incluyendo el último código) */
+.form-group, .form-group-display {
+    display: flex;
+    justify-content: space-between; /* CLAVE: Alinea label a la izquierda y input a la derecha */
+    align-items: center;
+    padding: 5px 0;
+}
+
+.form-group label, .form-group-display label {
+    font-weight: bold;
+    color: var(--color-text-label); 
+    font-size: 1.1em;
+    /* Eliminar margin-right que causaba desorden */
+    margin-right: 0;
+    text-align: left;
+    flex-basis: 50%; /* Darle un ancho fijo a las labels si es necesario, o dejarlo flexible */
+}
+
+/* Estilo general para inputs */
+input[type="text"], input[type="number"] {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    box-sizing: border-box; 
+    font-size: 1em;
+    width: 200px; /* Mantenemos el ancho fijo para los inputs */
+}
+
+/* CLAVE: Estilo para el bloque de código (se alinea con el ancho del input) */
+.last-code-block {
+    width: 200px; /* Mismo ancho que los inputs */
+    height: 38px; 
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-input-bg); 
+    box-sizing: border-box;
+    /* Aseguramos que el label y el bloque se separen automáticamente */
+}
+
+/* Ocultamos el span anterior (si estuviera todavía en el HTML) y damos estilo al nuevo div */
+/* .last-code { display: none; } */
+
+
+/* --- Botones --- */
+.form-actions-bottom {
+    /* Se mantienen centrados en la grilla de 1 columna */
+    grid-column: 1 / span 1; 
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 10px 40px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.btn-registrar, .btn-cancelar-link {
+    background-color: var(--color-yellow-gold);
+    color: var(--color-text-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-registrar:hover, .btn-cancelar-link:hover {
+    background-color: #E6C200;
+}
+
+
+/* --- FOOTER CUSIPATA (Sin Triángulo) --- */
+.cusipata-footer {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 10px 20px;
+    text-align: right;
+    z-index: 1; 
+}
+
+.cusipata-brand {
+    font-family: 'Georgia', serif; 
+    font-size: 1.5em; 
+    font-weight: bold;
+    color: var(--color-yellow-gold); 
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}

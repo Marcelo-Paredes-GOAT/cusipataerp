@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cusipata - Reporte Almacén Materia Prima</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="main-content">
+      <div class="report-card">
+        <h1 class="report-title">Reporte de Almacén Materia Prima</h1>
+
+        <div class="report-controls">
+          <div class="date-controls">
+            <div class="input-inline">
+              <label for="fecha_inicial">Seleccione Fecha Inicial</label>
+              <input type="date" id="fecha_inicial" />
+            </div>
+            <div class="input-inline">
+              <label for="fecha_final">Seleccione Fecha Final</label>
+              <input type="date" id="fecha_final" />
+            </div>
+          </div>
+
+          <div class="action-buttons-report">
+            <button class="btn btn-secondary-report">
+              Almacén Materia Prima
+            </button>
+            <button class="btn btn-secondary-report">Reportar</button>
+          </div>
+        </div>
+
+        <div class="table-section-report">
+          <div class="table-header-grid-report">
+            <span>Número Comprobante</span>
+            <span>Nombre Producto</span>
+            <span>Cantidad</span>
+          </div>
+          <div class="table-results-area-report"></div>
+        </div>
+
+        <div class="action-buttons-bottom-report">
+          <button class="btn btn-exit-report">Salir</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cusipata-footer">
+      <p class="cusipata-brand">Cusipata</p>
+    </footer>
+  </body>
+</html>
