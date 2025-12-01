@@ -521,7 +521,6 @@ nav ul.menu a:hover {
 .action-buttons-bottom {
   text-align: center;
   margin-top: 1rem;
-  background-color: orange;
 }
 
 .btn-exit {
@@ -747,179 +746,163 @@ nav ul.menu a:hover {
     gap: 15px;
   }
 }
-/* =========================================
-== ESTILOS PARA PÁGINA DE REPORTES (TEMA BLANCO) ==
-=========================================
-*/
 
-/* El contenedor blanco principal, como en tu formulario */
-.report-wrapper {
+/* ============================================================
+   🧱 SECCIÓN: Ingreso de Materia Prima (Wizard)
+   Archivo: estilos.css (parte final)
+   ============================================================ */
+
+.invmp-card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
   max-width: 900px;
-  margin: 30px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin: 3rem auto;
+  animation: fadeUp 0.6s ease-in-out;
 }
 
-/* Título principal (naranja, como 'Agregar Nuevo Usuario') */
-.report-wrapper .report-title {
-  color: #FFA500; /* Un naranja estándar, ajústalo si tienes el exacto */
+.invmp-title {
   text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 30px;
+  font-size: 1.8rem;
+  color: #222;
+  margin-bottom: 1rem;
+  font-weight: 700;
 }
 
-/* Contenedor de los filtros de fecha y botones */
-.report-form-filters {
+.invmp-subtitle {
+  color: #b91c1c;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.invmp-step {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Campos y estructura */
+.invmp-grid-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.invmp-header-group {
+  margin-bottom: 1.5rem;
   display: flex;
-  flex-wrap: wrap; /* Se ajusta en pantallas pequeñas */
-  gap: 20px;
-  align-items: flex-end; /* Alinea los inputs y botones */
-  margin-bottom: 30px;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
 }
 
-.filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Etiquetas (Negrita, como en tu formulario) */
-.filter-group label {
-  font-weight: bold;
-  color: #555;
-  font-size: 14px;
-}
-
-/* Campos de fecha (estilo limpio) */
-.filter-group input[type="date"] {
-  padding: 10px;
+.invmp-header-group input {
+  flex: 1;
+  padding: 0.7rem;
   border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #fff;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
 }
 
-/* Grupo de botones del formulario */
-.filter-group-buttons {
-  display: flex;
-  gap: 10px;
-  margin-left: auto; /* Empuja los botones a la derecha */
+.invmp-header-group input:focus {
+  border-color: #0051ff;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0,81,255,0.3);
 }
 
-/* --- Botones (Estilo de tu formulario) --- */
-
-/* Botón base (para quitar estilos por defecto) */
-.btn {
-  padding: 10px 20px;
-  font-size: 14px;
-  font-weight: bold;
-  border-radius: 5px;
-  cursor: pointer;
-  text-decoration: none;
+/* Botones */
+.btn-primary, .btn-secondary, .btn-success {
+  padding: 0.6rem 1.2rem;
   border: none;
-  display: inline-block;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease-in-out;
 }
 
-/* Botón Primario (Negro, como 'Registrar') */
-.btn.btn-primary {
-  background-color: #000000;
-  color: #ffffff;
-}
-.btn.btn-primary:hover {
-  background-color: #333;
+.btn-primary { background: #0051ff; color: #fff; }
+.btn-primary:hover { background: #003ecb; }
+
+.btn-secondary { background: #e5e5e5; color: #333; }
+.btn-secondary:hover { background: #ccc; }
+
+.btn-success { background: #009933; color: #fff; }
+.btn-success:hover { background: #007a29; }
+
+.invmp-actions-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-/* Botón Secundario (Gris, como 'Salir') */
-/* Lo usaremos para el 'Salir' del footer, si lo tienes */
-.btn.btn-secondary {
-  background-color: #6c757d;
-  color: #ffffff;
-}
-.btn.btn-secondary:hover {
-  background-color: #5a6268;
-}
-
-/* Botón Estático (el que dice 'Almacén Materia Prima') */
-.btn.btn-static {
-  background-color: #f0f0f0;
-  color: #333;
-  cursor: default;
-  border: 1px solid #ddd;
-}
-
-/* --- Tabla de Resultados (Estilo limpio) --- */
-.report-table-container {
-  width: 100%;
-  max-height: 400px; /* Scroll si hay muchos datos */
-  overflow-y: auto;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-}
-
-.report-table {
+/* Tabla */
+.invmp-table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
+  margin-top: 1rem;
 }
 
-.report-table thead th {
-  background-color: #f4f6f8; /* Fondo gris claro para el encabezado */
-  color: #555;
-  font-weight: 600;
-  padding: 12px 15px;
-  border-bottom: 2px solid #ddd;
-  position: sticky; /* Encabezado fijo */
-  top: 0;
-}
-
-.report-table tbody td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #eee;
+.invmp-table th {
+  background: #f5f5f5;
   color: #333;
+  padding: 10px;
+  border-bottom: 2px solid #ddd;
 }
 
-.report-table tbody tr:nth-child(even) {
-  background-color: #f9f9f9; /* Filas intercaladas */
+.invmp-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
 }
 
-.report-table tbody tr:hover {
-  background-color: #f1f1f1; /* Efecto al pasar el mouse */
+.invmp-table tr:nth-child(even) {
+  background: #fafafa;
 }
 
-/* Mensaje de 'no hay datos' */
-.report-table tbody tr td[colspan='3'] {
+/* Animación */
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+.busqueda-proveedor {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.tabla-proveedores {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.tabla-proveedores th, .tabla-proveedores td {
+  border: 1px solid #ccc;
+  padding: 8px;
   text-align: center;
-  font-style: italic;
-  color: #888;
-  padding: 20px;
 }
-/* =========================================
-   == SOLUCIÓN 'STICKY FOOTER' ==
-   =========================================
-*/
 
-/* 1. Hacemos que el body ocupe el 100% de la altura
-      de la ventana y se comporte como un contenedor 'flex' */
-      body {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-      
-      /* 2. Hacemos que el contenido principal (tu <main>)
-            'crezca' y ocupe todo el espacio sobrante */
-      .main-content {
-        flex-grow: 1;
-      }
-      
-      /* 3. Nos aseguramos que el header y footer no crezcan
-            y mantengan su tamaño original */
-      header, footer {
-        flex-grow: 0;
-        flex-shrink: 0;
-      }
+.tabla-proveedores th {
+  background-color: #f0f0f0;
+}
+
+.seleccionar-proveedor {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.seleccionar-proveedor:hover {
+  background-color: #0056b3;
+}

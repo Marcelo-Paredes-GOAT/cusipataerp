@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once(__DIR__ . '/../../Config/BD.php'); 
+require_once(__DIR__ . '/../../Config/BD.php'); // conexión correcta a BD
 
-// Cerrar sesión
+// 🔹 Cerrar sesión si viene ?logout
 if (isset($_GET['logout'])) {
     session_unset();
     session_destroy();
@@ -10,14 +10,22 @@ if (isset($_GET['logout'])) {
     exit();
 }
 
-// Si ya hay sesión, ir al inicio
+// 🔹 Si ya hay sesión, redirige al index.php dentro de PagWeb
 if (isset($_SESSION['usuario'])) {
     header("Location: ../../index.php");
     exit();
 }
+if (isset($_GET['logout'])) {
+  session_unset();
+  session_destroy();
+  header("Location: login.php");
+  exit();
+}
+
 
 $error = "";
 
+// 🔹 Validar formulario
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
@@ -25,36 +33,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($email === "" || $password === "") {
         $error = "Por favor, completa ambos campos.";
     } else {
-        // Usamos la nueva clase Conexion::conectar() si ya actualizaste BD.php
-        // Si no, usamos $conn global. Asumiré que ya usas la clase nueva:
-        $conn = Conexion::conectar();
-        
-        $sql = "SELECT * FROM usuario WHERE correo = ?";
+        // Consulta segura
+        $sql = "SELECT * FROM usuario WHERE correo = ? AND password = ?";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("s", $email);
+        $stmt->bind_param("ss", $email, $password);
         $stmt->execute();
         $result = $stmt->get_result();
 
-        if ($user = $result->fetch_assoc()) {
-            // VERIFICACIÓN DE PASSWORD
-            // Nota: Lo ideal es usar password_verify($password, $user['password']) si están encriptadas.
-            // Por ahora mantenemos comparación directa según tu código anterior:
-            if ($password === $user['password']) {
-                
-                // --- AQUÍ ESTÁ LA CLAVE DEL CAMBIO ---
-                $_SESSION['usuario'] = $user['NOMBRE'];
-                $_SESSION['id_usuario'] = $user['ID_USUARIO'];
-                $_SESSION['cargo'] = $user['CARGO']; // <--- GUARDAMOS EL ROL
-                // -------------------------------------
+        if ($result->num_rows === 1) {
+            $user = $result->fetch_assoc();
 
-                header("Location: ../../index.php");
-                exit();
-            } else {
-                $error = "Contraseña incorrecta.";
-            }
+            $_SESSION['usuario'] = $user['NOMBRE'] . " " . $user['APELLIDOS'];
+            $_SESSION['cargo'] = $user['CARGO'];
+
+            header("Location: ../../index.php"); // redirige dentro de PagWeb
+            exit();
         } else {
-            $error = "El usuario no existe.";
+            $error = "Correo o contraseña incorrectos.";
         }
+
+        $stmt->close();
     }
 }
 ?>
@@ -63,6 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="utf-8" />
     <title>Login - Cusipata ERP</title>
+    <!-- ✅ ruta correcta hacia css/estilos.css -->
     <link rel="stylesheet" href="../../css/estilos.css" />
 </head>
 <body class="login">
@@ -82,15 +81,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <div class="form-group">
                     <label for="email">Correo electrónico</label>
-                    <input id="email" name="email" type="email" required placeholder="usuario@cusipata.com">
+                    <input id="email" name="email" type="email" required placeholder="tu@cusipata.com">
                 </div>
 
                 <div class="form-group">
                     <label for="password">Contraseña</label>
-                    <input id="password" name="password" type="password" required>
+                    <input id="password" name="password" type="password" required minlength="6">
                 </div>
 
-                <button type="submit" class="btn btn-primary">Ingresar</button>
+                <button type="submit" class="btn primary">Ingresar</button>
             </form>
         </section>
     </main>

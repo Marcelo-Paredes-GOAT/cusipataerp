@@ -1,34 +1,74 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario'])) { header("Location: ../Archivo/login.php"); exit(); }
 
+// 1. Verificación de Seguridad
+if (!isset($_SESSION['usuario'])) {
+    header("Location: ../Archivo/login.php"); 
+    exit();
+}
+
+// 2. Incluir la conexión a la Base de Datos
 include_once '../../Config/BD.php';
-$conn = Conexion::conectar();
 
+// --- Lógica del Reporte ---
 $fecha_ini = $_POST['fecha_ini'] ?? '';
 $fecha_fin = $_POST['fecha_fin'] ?? '';
 $datos_reporte = [];
-$titulo_reporte = "Historial de Movimientos";
 
-// 1. STOCK
+// 👉 Si el usuario presionó "Almacén Embalaje"
 if (isset($_POST['mostrar_todo'])) {
-    $titulo_reporte = "Stock Actual (Envases)";
-    $sql = "SELECT ID_ENVASE, NOMBRE, STOCK FROM envase ORDER BY NOMBRE ASC";
-    $res = $conn->query($sql);
-    if ($res) while ($r = $res->fetch_assoc()) $datos_reporte[] = ['col1'=>$r['ID_ENVASE'], 'col2'=>'---', 'col3'=>$r['NOMBRE'], 'col4'=>$r['STOCK'], 'col5'=>$r['STOCK']];
+
+    // Consulta a 'movimiento_em'
+    $sql = "SELECT 
+                ComprobanteEmpresa, 
+                Producto, 
+                Cantidad
+            FROM 
+                movimiento_em
+            WHERE 
+                TipoMovimiento = 'Entrada'
+            ORDER BY Fecha ASC";
+
+    $resultado = $conn->query($sql);
+
+    while ($fila = $resultado->fetch_assoc()) {
+        $datos_reporte[] = [
+            'nro_comprobante' => $fila['ComprobanteEmpresa'],
+            'nombre_producto' => $fila['Producto'],
+            'cantidad' => $fila['Cantidad']
+        ];
+    }
 }
-// 2. HISTORIAL
+
+// 👉 Si el usuario seleccionó fechas
 elseif ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($fecha_ini) && !empty($fecha_fin)) {
-    $titulo_reporte = "Movimientos del $fecha_ini al $fecha_fin";
-    $sql = "SELECT ComprobanteEmpresa, Fecha, Producto, Cantidad, Saldo, TipoMovimiento FROM movimiento_em WHERE Fecha BETWEEN ? AND ? ORDER BY Fecha ASC";
+
+    // Consulta entre fechas
+    $sql = "SELECT 
+                ComprobanteEmpresa, 
+                Producto, 
+                Cantidad
+            FROM 
+                movimiento_em
+            WHERE 
+                Fecha BETWEEN ? AND ?
+                AND TipoMovimiento = 'Entrada'
+            ORDER BY Fecha ASC";
+
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("ss", $fecha_ini, $fecha_fin);
     $stmt->execute();
-    $res = $stmt->get_result();
-    while ($r = $res->fetch_assoc()) {
-        $cant = ($r['TipoMovimiento'] === 'Salida') ? "-".$r['Cantidad'] : $r['Cantidad'];
-        $datos_reporte[] = ['col1'=>$r['ComprobanteEmpresa'], 'col2'=>$r['Fecha'], 'col3'=>$r['Producto'], 'col4'=>$cant, 'col5'=>$r['Saldo']];
+    $resultado = $stmt->get_result();
+
+    while ($fila = $resultado->fetch_assoc()) {
+        $datos_reporte[] = [
+            'nro_comprobante' => $fila['ComprobanteEmpresa'],
+            'nombre_producto' => $fila['Producto'],
+            'cantidad' => $fila['Cantidad']
+        ];
     }
+
+    $stmt->close();
 }
 ?>
 
@@ -36,65 +76,65 @@ elseif ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($fecha_ini) && !empty($fe
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Reporte Embalaje</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Embalaje - Cusipata ERP</title>
     <link rel="stylesheet" href="../../css/estilos.css">
-    <style>
-        .report-container { max-width: 950px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .filter-section { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 2rem; background: #f9fafb; padding: 1.5rem; border-radius: 8px; }
-        .form-group { display: flex; flex-direction: column; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
-        th { background-color: #f3f4f6; color: #059669; }
-        .badge-stock { background: #d1fae5; color: #065f46; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
-        .text-red { color: #dc2626; font-weight: bold; }
-        .text-green { color: #16a34a; font-weight: bold; }
-        .table-search { width: 100%; padding: 10px 15px; margin-bottom: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; }
-        .table-search:focus { border-color: #059669; outline: none; }
-    </style>
 </head>
+
 <body>
+
     <?php include_once '../Includes/header.php'; ?>
 
     <main class="main-content">
-        <div class="report-container">
-            <h2 style="color:var(--dark); margin-bottom:0.5rem;">Reporte: Embalaje</h2>
-            <p style="color:#666; margin-bottom:1.5rem;"><strong>Viendo:</strong> <?= $titulo_reporte ?></p>
 
-            <form method="POST" class="filter-section">
-                <div class="form-group"><label>Desde:</label><input type="date" name="fecha_ini" value="<?= htmlspecialchars($fecha_ini) ?>" class="input-date"></div>
-                <div class="form-group"><label>Hasta:</label><input type="date" name="fecha_fin" value="<?= htmlspecialchars($fecha_fin) ?>" class="input-date"></div>
-                <button type="submit" class="btn btn-primary" style="background:#059669;">🔍 Filtrar Historial</button>
-                <button type="submit" name="mostrar_todo" class="btn btn-secondary">📋 Mostrar Stock Actual</button>
+        <div class="report-wrapper">
+    
+            <h1 class="report-title">Reporte de Almacén de Embalaje</h1>
+            
+            <form action="reporteEmbalaje.php" method="POST" class="report-form-filters">
+                
+                <div class="filter-group">
+                    <label for="fecha_ini">Seleccione Fecha Inicial</label>
+                    <input type="date" id="fecha_ini" name="fecha_ini" value="<?= htmlspecialchars($fecha_ini) ?>">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="fecha_fin">Seleccione Fecha Final</label>
+                    <input type="date" id="fecha_fin" name="fecha_fin" value="<?= htmlspecialchars($fecha_fin) ?>">
+                </div>
+                
+                <div class="filter-group-buttons">
+                    <button type="submit" name="mostrar_todo" value="1" class="btn btn-static">
+                        Almacén Embalaje
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">Reportar</button>
+                </div>
             </form>
 
-            <?php if (!empty($datos_reporte)): ?>
-                <input type="text" id="buscador" class="table-search" placeholder="🔎 Filtrar resultados...">
-            <?php endif; ?>
-
-            <div class="table-responsive">
-                <table id="tablaReporte">
+            <div class="report-table-container">
+                <table class="report-table">
                     <thead>
                         <tr>
-                            <th>Comprobante / ID</th>
-                            <th>Fecha</th>
+                            <th>Numero Comprobante</th>
                             <th>Producto</th>
-                            <th>Movimiento</th>
-                            <th>Saldo</th>
+                            <th>Cantidad</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php
                         if (empty($datos_reporte)) {
-                            echo "<tr><td colspan='5' style='text-align:center; color:#888; padding:20px;'>Sin datos.</td></tr>";
+                            if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                                echo "<tr><td colspan='3'>No se encontraron registros.</td></tr>";
+                            } else {
+                                echo "<tr><td colspan='3'>Seleccione un rango de fechas o haga clic en “Almacén Embalaje”.</td></tr>";
+                            }
                         } else {
                             foreach ($datos_reporte as $fila) {
-                                $claseCant = (strpos($fila['col4'], '-') !== false) ? 'text-red' : 'text-green';
                                 echo "<tr>";
-                                echo "<td><span class='badge-stock'>" . htmlspecialchars($fila['col1']) . "</span></td>";
-                                echo "<td>" . htmlspecialchars($fila['col2']) . "</td>";
-                                echo "<td>" . htmlspecialchars($fila['col3']) . "</td>";
-                                echo "<td class='$claseCant'>" . htmlspecialchars($fila['col4']) . "</td>";
-                                echo "<td><strong>" . htmlspecialchars($fila['col5']) . "</strong></td>";
+                                echo "<td>" . htmlspecialchars($fila['nro_comprobante']) . "</td>";
+                                echo "<td>" . htmlspecialchars($fila['nombre_producto']) . "</td>";
+                                echo "<td>" . htmlspecialchars($fila['cantidad']) . "</td>";
                                 echo "</tr>";
                             }
                         }
@@ -102,23 +142,14 @@ elseif ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($fecha_ini) && !empty($fe
                     </tbody>
                 </table>
             </div>
+
         </div> 
     </main>
 
-    <?php if (isset($conn) && $conn) { $conn->close(); } include_once '../Includes/footer.php'; ?>
+    <?php
+    $conn->close();
+    include_once '../Includes/footer.php';
+    ?>
 
-    <script>
-    const input = document.getElementById('buscador');
-    if(input){
-        input.addEventListener('keyup', function() {
-            const filter = this.value.toLowerCase();
-            const rows = document.querySelectorAll('#tablaReporte tbody tr');
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(filter) ? '' : 'none';
-            });
-        });
-    }
-    </script>
 </body>
 </html>

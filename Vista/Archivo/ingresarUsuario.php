@@ -1,39 +1,28 @@
 <?php
-session_start();
-// Verificar permisos (Solo Admin debería entrar aquí)
-if (!isset($_SESSION['usuario'])) {
-    header("Location: Login.php");
-    exit();
-}
-
 require_once(__DIR__ . '/../../Config/BD.php');
 
-// 1. INICIAR CONEXIÓN (La solución al error Fatal Error)
-$conn = Conexion::conectar();
-
-// 🔹 Función para generar ID
+// 🔹 Función para generar automáticamente el siguiente ID de usuario
 function generarNuevoID($conn) {
     $sql = "SELECT ID_USUARIO FROM usuario ORDER BY ID_USUARIO DESC LIMIT 1";
     $resultado = $conn->query($sql);
 
     if ($resultado && $resultado->num_rows > 0) {
         $fila = $resultado->fetch_assoc();
-        $ultimoID = $fila['ID_USUARIO']; 
-        $numero = (int)substr($ultimoID, 1); 
+        $ultimoID = $fila['ID_USUARIO']; // Ejemplo: U005
+        $numero = (int)substr($ultimoID, 1); // extrae el número -> 5
         $nuevoNumero = $numero + 1;
-        return "U" . str_pad($nuevoNumero, 3, "0", STR_PAD_LEFT);
+        return "U" . str_pad($nuevoNumero, 3, "0", STR_PAD_LEFT); // genera U006
     } else {
-        return "U001"; 
+        return "U001"; // si no hay registros, empieza desde U001
     }
 }
 
-// 🔸 Generar el ID al cargar
+// 🔸 Generar el ID al cargar la página
 $id_generado = generarNuevoID($conn);
-$mensaje = "";
 
-// 🔹 Registrar usuario
+// 🔹 Registrar usuario al enviar formulario
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id_usuario = $id_generado; // Usamos el generado
+    $id_usuario = $id_generado;
     $nombre = $_POST['nombre'] ?? '';
     $apellidos = $_POST['apellido'] ?? '';
     $cargo = $_POST['cargo'] ?? '';
@@ -41,128 +30,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo = $_POST['correo'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    // Validar campos vacíos
-    if (empty($nombre) || empty($apellidos) || empty($correo) || empty($password)) {
-        $mensaje = "<p class='error'>Todos los campos son obligatorios.</p>";
-    } else {
-        // Encriptar contraseña por seguridad
-        // $passHash = password_hash($password, PASSWORD_DEFAULT); 
-        // Nota: Si usas hash, recuerda cambiar login.php para usar password_verify().
-        // Por ahora lo dejaremos texto plano para que no rompa tu login actual, 
-        // pero te recomiendo activarlo más adelante.
-        $passHash = $password; 
-
-        $sql = "INSERT INTO usuario (ID_USUARIO, NOMBRE, APELLIDOS, CARGO, AREA, correo, password) 
+    if (!empty($nombre) && !empty($apellidos) && !empty($cargo) && !empty($area) && !empty($correo) && !empty($password)) {
+        $password_hash = $password;
+        $sql = "INSERT INTO usuario (ID_USUARIO, NOMBRE, APELLIDOS, correo, password, CARGO, AREA) 
                 VALUES (?, ?, ?, ?, ?, ?, ?)";
-        
         $stmt = $conn->prepare($sql);
-        
+
         if ($stmt) {
-            $stmt->bind_param("sssssss", $id_usuario, $nombre, $apellidos, $cargo, $area, $correo, $passHash);
-            
+            $stmt->bind_param("sssssss", $id_usuario, $nombre, $apellidos, $correo, $password_hash, $cargo, $area);
             if ($stmt->execute()) {
-                // Éxito: Redirigir o mostrar mensaje y limpiar
-                echo "<script>
-                        alert('✅ Usuario $nombre registrado con éxito (ID: $id_usuario)');
-                        window.location.href='ingresarUsuario.php';
-                      </script>";
-                exit;
+                echo "<script>alert('✅ Usuario registrado correctamente con ID: $id_usuario'); window.location.href='ingresarUsuario.php';</script>";
             } else {
-                $mensaje = "<p class='error'>Error al registrar: " . $stmt->error . "</p>";
+                echo "<script>alert('❌ Error al registrar usuario: " . $stmt->error . "');</script>";
             }
             $stmt->close();
         } else {
-            $mensaje = "<p class='error'>Error preparando consulta: " . $conn->error . "</p>";
+            echo "<script>alert('⚠️ Error en la consulta SQL: " . $conn->error . "');</script>";
         }
+    } else {
+        echo "<script>alert('⚠️ Todos los campos son obligatorios');</script>";
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Registrar Usuario</title>
-  <link rel="stylesheet" href="../../css/estilos.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agregar Usuario - Cusipata ERP</title>
+  <link rel="stylesheet" href="/ErpCusipata/PagWeb/css/estilos.css">
 </head>
 <body>
 
   <?php include_once(__DIR__ . '/../Includes/header.php'); ?>
 
-  <main class="main-content">
+    <main class="main-content">
     <div class="user-form-card">
-      <h1 class="card-title">Registrar Nuevo Usuario</h1>
-      
-      <?= $mensaje ?>
+        <h1>Agregar Nuevo Usuario</h1>
 
-      <form method="POST" class="form-layout">
-        
+        <form method="POST" class="user-form">
         <div class="form-group">
-            <label>ID Usuario (Automático)</label>
-            <input type="text" value="<?= $id_generado ?>" readonly style="background:#f0f0f0; color:#555; font-weight:bold;">
-        </div>
-
-        <div class="form-row"> <div class="form-group">
-                <label for="nombre">Nombres</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Carlos" required />
-            </div>
-            <div class="form-group">
-                <label for="apellido">Apellidos</label>
-                <input type="text" id="apellido" name="apellido" placeholder="Ej: Pérez Lopez" required />
-            </div>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label for="cargo">Cargo / Rol</label>
-                <select id="cargo" name="cargo" required>
-                    <option value="">Seleccione Cargo</option>
-                    <option value="Administrador">Administrador</option>
-                    <option value="Almacenero">Almacenero</option>
-                    <option value="Vendedor">Vendedor</option>
-                    <option value="Contador">Contador</option>
-                    <option value="Secretaria">Secretaria</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="area">Área</label>
-                <select id="area" name="area" required>
-                    <option value="">Seleccione Área</option>
-                    <option value="Gerencia">Gerencia</option>
-                    <option value="Logística">Logística / Almacén</option>
-                    <option value="Ventas">Ventas</option>
-                    <option value="Administración">Administración</option>
-                </select>
-            </div>
+            <label for="codUsuario">Código generado automáticamente</label>
+            <input type="text" id="codUsuario" name="codUsuario" value="<?php echo $id_generado; ?>" readonly>
         </div>
 
         <div class="form-group">
-            <label for="correo">Correo Electrónico</label>
-            <input type="email" id="correo" name="correo" placeholder="usuario@empresa.com" required />
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre del usuario" required />
+        </div>
+
+        <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Apellido del usuario" required />
+        </div>
+
+        <div class="form-group">
+            <label for="cargo">Cargo</label>
+            <select id="cargo" name="cargo" required>
+            <option value="">Seleccione un cargo</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Empleado">Empleado</option>
+            <option value="Supervisor">Supervisor</option>
+            <option value="Gerente">Gerente</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="area">Área</label>
+            <select id="area" name="area" required>
+            <option value="">Seleccione un área</option>
+            <option value="Contabilidad">Contabilidad</option>
+            <option value="Recursos Humanos">Recursos Humanos</option>
+            <option value="Operaciones">Operaciones</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Logística">Logística</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" placeholder="Correo del usuario" required />
         </div>
 
         <div class="form-group">
             <label for="password">Contraseña</label>
-            <input type="password" id="password" name="password" placeholder="******" required />
+            <input type="password" id="password" name="password" placeholder="Contraseña" required />
         </div>
 
-        <div class="form-buttons" style="margin-top:20px;">
-            <button type="submit" class="btn btn-primary">Guardar Usuario</button>
-            <a href="../../index.php" class="btn btn-secondary">Cancelar</a>
+        <div class="form-buttons">
+            <button type="submit" class="btn">Registrar</button>
+            <a href="/ErpCusipata/PagWeb/index.php" class="btn-exit">Salir</a>
         </div>
-      </form>
+        </form>
     </div>
-  </main>
-  
-  <style>
-      /* Pequeños ajustes CSS en línea para mejorar layout */
-      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-      .user-form-card { max-width: 600px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-      .card-title { text-align: center; color: var(--blue); margin-bottom: 1.5rem; }
-      .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; text-align: center; }
-  </style>
-
+    </main>
   <?php include_once(__DIR__ . '/../Includes/footer.php'); ?>
+
 </body>
 </html>
