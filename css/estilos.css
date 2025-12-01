@@ -1,0 +1,925 @@
+/* ============================================================
+   🎨 Cusipata ERP - Estilos Globales
+   Archivo: css/estilos.css
+   Autor: Manuel Callañaupa
+   ============================================================ */
+
+/* =============================
+   🌈 VARIABLES Y BASE GENERAL
+============================= */
+:root {
+  --red: #b91c1c;
+  --yellow: #fbbf24;
+  --white: #ffffff;
+  --gray: #f5f5f5;
+  --dark: #111827;
+  --blue: #0051ff;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.1);
+  --transition: all 0.4s ease-in-out;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   🔐 LOGIN (body.login)
+============================================================ */
+body.login {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--red), #f87171);
+  color: var(--white);
+  animation: fadeInBody 1.2s ease-in-out;
+}
+
+/* Estructura del login */
+body.login .split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+}
+
+/* Lado izquierdo */
+body.login .left-side {
+  background: linear-gradient(135deg, var(--red), #f87171);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  animation: fadeInLeft 1s ease;
+}
+
+body.login .left-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+body.login .left-content p {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Lado derecho */
+body.login .right-side {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInRight 1s ease;
+}
+
+/* Tarjeta login */
+body.login .login-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem;
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+body.login .login-card h2 {
+  margin-bottom: 1.5rem;
+  color: var(--dark);
+  text-align: center;
+}
+
+/* Inputs */
+body.login .form-group {
+  margin-bottom: 1rem;
+}
+
+body.login label {
+  display: block;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 0.4rem;
+}
+
+body.login input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+}
+
+body.login input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(185,28,28,0.2);
+}
+
+/* Botón */
+body.login .btn.primary {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body.login .btn.primary:hover {
+  background: #8b0000;
+}
+
+/* Error */
+body.login .error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+/* Enlaces */
+body.login .links {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+body.login .links a {
+  text-decoration: none;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+/* Responsivo login */
+@media (max-width: 800px) {
+  body.login .split-container {
+    grid-template-columns: 1fr;
+  }
+  body.login .left-side {
+    display: none;
+  }
+}
+
+/* ============================================================
+   🏠 SISTEMA / INDEX (body.index)
+============================================================ */
+
+body.index {
+  background: linear-gradient(135deg, #87CEEB, #102A43, #0A2342);
+  background-size: 200% 200%;
+  animation: gradientMove 7s ease infinite, fadeInBody 1.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* HEADER */
+header {
+  background: var(--dark);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+  animation: slideDown 0.9s ease-in-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-80px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--yellow);
+  transform: scale(1.05);
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.welcome-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  padding: 60px 50px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  animation: fadeUp 1.2s ease-in-out;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.welcome-greeting {
+  font-size: 3em;
+  color: var(--dark);
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.system-name {
+  font-size: 1.8em;
+  color: var(--red);
+  margin-bottom: 40px;
+}
+
+.user-label {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+.user-name-placeholder {
+  margin: 15px auto 30px;
+  background-color: rgba(255, 215, 0, 0.2);
+  border: 2px solid var(--yellow);
+  border-radius: 8px;
+  padding: 10px 20px;
+  display: inline-block;
+}
+
+.user-name-text {
+  color: var(--dark);
+  font-weight: bold;
+}
+
+.friendly-message {
+  font-size: 1.1em;
+  color: var(--dark);
+  opacity: 0.9;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.95em;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  animation: slideUp 1s ease-in-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+footer span {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+/* =============================
+   📂 MENÚ DESPLEGABLE
+============================= */
+
+nav ul.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav ul.menu > li {
+  position: relative;
+}
+
+nav ul.menu a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+nav ul.menu a:hover {
+  color: var(--yellow);
+}
+
+/* Submenú principal */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 220px;
+  padding: 0.5rem 0;
+  z-index: 1000;
+}
+
+/* Nivel 2 */
+.submenu-level2 {
+  display: none;
+  position: absolute;
+  top: 2rem; /* 🔧 Ajuste: aparece un poco más abajo para que sea más cómodo */
+  left: 100%; /* Aparece justo al lado derecho */
+  background: var(--dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 240px;
+  padding: 0.5rem 0;
+  z-index: 1100;
+}
+
+
+/* Hover para mostrar submenús */
+.dropdown:hover > .submenu {
+  display: block;
+  animation: fadeInMenu 0.3s ease-in-out;
+}
+
+.dropdown-sub:hover > .submenu-level2 {
+  display: block;
+  animation: fadeInMenu 0.3s ease-in-out;
+}
+
+/* Items de los submenús */
+.submenu li a, .submenu-level2 li a {
+  display: block;
+  padding: 10px 16px;
+  color: var(--white);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.submenu li a:hover, .submenu-level2 li a:hover {
+  background: var(--red);
+  color: var(--white);
+  transform: translateX(3px);
+}
+
+/* Animación */
+@keyframes fadeInMenu {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón de cierre */
+.logout-btn {
+  color: var(--yellow);
+  font-weight: bold;
+  margin-left: 1.5rem;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  color: var(--red);
+}
+
+/* =============================
+   🎯 POSICIÓN INDIVIDUAL SUBMENÚS
+============================= */
+
+.submenu-materiaprima {
+  top: 0.2rem; /* Más arriba */
+}
+
+.submenu-producto {
+  top: 1.5rem; /* Centrado */
+}
+
+.submenu-embalaje {
+  top: 4rem; /* Más abajo (mejor alineado con su opción) */
+}
+
+.submenu-reportes {
+  top: 100%; /* estándar: justo debajo del botón Reportes */
+}
+
+.submenu-usuarios {
+  top: 100%;
+}
+/* =============================
+   👤 BUSCAR USUARIO
+============================= */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.user-search-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 500px;
+  padding: 2rem 2.5rem;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.user-search-card .card-title {
+  text-align: center;
+  color: var(--orange);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+/* =============================
+   🔍 FORMULARIO DE BÚSQUEDA
+============================= */
+
+.user-search-card .input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.user-search-card .input-group label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.user-search-card .input-group input {
+  padding: 0.6rem;
+  border: 2px solid var(--gray);
+  border-radius: var(--radius);
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.user-search-card .input-group input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.5);
+}
+
+/* =============================
+   🔘 BOTONES
+============================= */
+
+.user-search-card .btn {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.user-search-card .btn:hover {
+  background: #e65c00;
+  transform: translateY(-2px);
+}
+
+/* Botones superiores e inferiores */
+.action-buttons-top,
+.action-buttons-bottom {
+  text-align: center;
+  margin-top: 1rem;
+  background-color: orange;
+}
+
+.btn-exit {
+  background: var(--red);
+}
+
+.btn-exit:hover {
+  background: #c0392b;
+}
+
+/* =============================
+   📊 TABLA DE RESULTADOS
+============================= */
+
+.table-section {
+  margin-top: 2rem;
+}
+
+.table-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: bold;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.table-results-area {
+  background: var(--light);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.table-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.table-row-grid:nth-child(even) {
+  background: #fafafa;
+}
+
+.no-results {
+  text-align: center;
+  padding: 1rem;
+  color: var(--red);
+  font-weight: bold;
+}
+
+/* =============================
+   🦶 FOOTER
+============================= */
+
+.cusipata-footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--dark);
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.cusipata-brand {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+/* =============================
+   ✨ ANIMACIÓN BUSCAR USUARIO
+============================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*--Ingresar Usuario--*/
+
+/* === FORMULARIO PROFESIONAL PARA INGRESAR USUARIO === */
+
+.user-form-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  padding: 40px 50px;
+  width: 95%;
+  max-width: 650px;
+  margin: 50px auto;
+  animation: fadeIn 0.6s ease-in-out;
+  border-top: 6px solid #ff7b00;
+  transition: all 0.3s ease-in-out;
+}
+
+.user-form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.user-form-card h1 {
+  text-align: center;
+  color: #ff7b00;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+/* --- FORMULARIO --- */
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* --- GRUPO DE CAMPOS --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+  border: 1.8px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ff7b00;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(255, 123, 0, 0.25);
+}
+
+/* --- BOTONES --- */
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.btn {
+  background-color: #ff7b00;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(255, 123, 0, 0.3);
+}
+
+.btn:hover {
+  background-color: #e26b00;
+  transform: scale(1.05);
+}
+
+.btn-exit {
+  background-color: #555;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-exit:hover {
+  background-color: #333;
+  transform: scale(1.05);
+}
+
+/* --- ANIMACIÓN DE ENTRADA --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+  .user-form-card {
+    padding: 30px 25px;
+  }
+
+  .btn, .btn-exit {
+    width: 100%;
+    text-align: center;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+/* =========================================
+== ESTILOS PARA PÁGINA DE REPORTES (TEMA BLANCO) ==
+=========================================
+*/
+
+/* El contenedor blanco principal, como en tu formulario */
+.report-wrapper {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Título principal (naranja, como 'Agregar Nuevo Usuario') */
+.report-wrapper .report-title {
+  color: #FFA500; /* Un naranja estándar, ajústalo si tienes el exacto */
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+/* Contenedor de los filtros de fecha y botones */
+.report-form-filters {
+  display: flex;
+  flex-wrap: wrap; /* Se ajusta en pantallas pequeñas */
+  gap: 20px;
+  align-items: flex-end; /* Alinea los inputs y botones */
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 30px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Etiquetas (Negrita, como en tu formulario) */
+.filter-group label {
+  font-weight: bold;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Campos de fecha (estilo limpio) */
+.filter-group input[type="date"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+/* Grupo de botones del formulario */
+.filter-group-buttons {
+  display: flex;
+  gap: 10px;
+  margin-left: auto; /* Empuja los botones a la derecha */
+}
+
+/* --- Botones (Estilo de tu formulario) --- */
+
+/* Botón base (para quitar estilos por defecto) */
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  display: inline-block;
+}
+
+/* Botón Primario (Negro, como 'Registrar') */
+.btn.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+.btn.btn-primary:hover {
+  background-color: #333;
+}
+
+/* Botón Secundario (Gris, como 'Salir') */
+/* Lo usaremos para el 'Salir' del footer, si lo tienes */
+.btn.btn-secondary {
+  background-color: #6c757d;
+  color: #ffffff;
+}
+.btn.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* Botón Estático (el que dice 'Almacén Materia Prima') */
+.btn.btn-static {
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: default;
+  border: 1px solid #ddd;
+}
+
+/* --- Tabla de Resultados (Estilo limpio) --- */
+.report-table-container {
+  width: 100%;
+  max-height: 400px; /* Scroll si hay muchos datos */
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.report-table thead th {
+  background-color: #f4f6f8; /* Fondo gris claro para el encabezado */
+  color: #555;
+  font-weight: 600;
+  padding: 12px 15px;
+  border-bottom: 2px solid #ddd;
+  position: sticky; /* Encabezado fijo */
+  top: 0;
+}
+
+.report-table tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+.report-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* Filas intercaladas */
+}
+
+.report-table tbody tr:hover {
+  background-color: #f1f1f1; /* Efecto al pasar el mouse */
+}
+
+/* Mensaje de 'no hay datos' */
+.report-table tbody tr td[colspan='3'] {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  padding: 20px;
+}
+/* =========================================
+   == SOLUCIÓN 'STICKY FOOTER' ==
+   =========================================
+*/
+
+/* 1. Hacemos que el body ocupe el 100% de la altura
+      de la ventana y se comporte como un contenedor 'flex' */
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      /* 2. Hacemos que el contenido principal (tu <main>)
+            'crezca' y ocupe todo el espacio sobrante */
+      .main-content {
+        flex-grow: 1;
+      }
+      
+      /* 3. Nos aseguramos que el header y footer no crezcan
+            y mantengan su tamaño original */
+      header, footer {
+        flex-grow: 0;
+        flex-shrink: 0;
+      }
